@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030506">
+<title>Ночной рыцарь • Safe Space</title>
+<link rel="preload" href="Alley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="assets" hidden>
+<img id="cover" src="cover.webp" alt="" fetchpriority="high"><img id="cab" src="cockpit.webp" alt="" fetchpriority="high">
+<img id="s0" src="stops0.webp" alt=""><img id="s1" src="stops1.webp" alt=""><img id="s2" src="stops2.webp" alt="">
+<img id="jump" src="breach.webp" alt="">
+<img id="scare0" src="scare-wolf.webp" alt=""><img id="scare1" src="scare-dead.webp" alt=""><img id="scare3" src="scare-hag.webp" alt="">
+<img id="mon0" src="wolf-dead.webp" alt=""><img id="mon1" src="boggart-hag.webp" alt="">
+<img id="portrait-1" src="judith-v2.webp" alt="">
+<img id="portrait-2" src="simona-v2.webp" alt="">
+<img id="portrait-3" src="emmett-v2.webp" alt="">
+<img id="portrait-4" src="whisper-v2.webp" alt="">
+<img id="portrait-5" src="victor-v2.webp" alt="">
+<img id="portrait-6" src="julia-v2.webp" alt="">
+<img id="portrait-7" src="anthony-v2.webp" alt="">
+<img id="portrait-8" src="arnold-v2.webp" alt="">
+<img id="portrait-9" src="lavinia-v2.webp" alt="">
+<img id="portrait-10" src="aldo-v2.webp" alt="">
+<img id="portrait-11" src="dalia-v3.webp" alt="">
+<img id="portrait-12" src="ellen-v2.webp" alt="">
+<img id="portrait-14" src="kellay-v2.webp" alt="">
+<img id="portrait-15" src="max-v2.webp" alt="">
+<img id="portrait-16" src="susan-v2.webp" alt="">
+<img id="portrait-17" src="georgie-v2.webp" alt="">
+<img id="faceA" src="faces-a.webp" alt="">
+<img id="faceB" src="faces-b.webp" alt="">
+<img id="sideA" src="left-a.webp" alt="">
+<img id="sideB" src="left-b.webp" alt="">
+<img id="portrait-18" src="john-v1.png" alt="">
+<img id="portrait-19" src="marlene-v2.png" alt="">
+<img id="portrait-20" src="charity-v2.png" alt="">
+<img id="portrait-21" src="lily-v2.png" alt="">
+<img id="portrait-22" src="regulus-v2.png" alt="">
+<img id="portrait-23" src="sirius-v2.png" alt="">
+<img id="portrait-24" src="dirk-v2.png" alt="">
+<img id="portrait-25" src="barty-v2.png" alt="">
+<img id="portrait-26" src="caradoc-v2.png" alt="">
+<img id="portrait-28" src="rodolphus-v2.png" alt="">
+<img id="portrait-29" src="remus-v2.png" alt="">
+<img id="portrait-30" src="peter-v2.png" alt="">
+<img id="portrait-31" src="james-v2.png" alt="">
+<img id="portrait-32" src="gideon-v2.png" alt="">
+<img id="portrait-33" src="evan-v2.png" alt="">
+<img id="portrait-34" src="arthur-v2.png" alt="">
+<img id="portrait-35" src="millicent-v2.png" alt="">
+<img id="grid2F" src="third-c-front.webp" alt="">
+<img id="grid2P" src="third-c-side.webp" alt="">
+<img id="shifts" src="shifts.webp" alt="">
+<img id="head" src="head.webp" alt="">
+<audio id="night" src="night.mp3" loop preload="auto"></audio>
+<audio id="roar" src="roar.mp3" preload="auto"></audio>
+<audio id="wolf" src="wolf.mp3" preload="auto"></audio><audio id="dead" src="dead.mp3" preload="auto"></audio><audio id="hag" src="hag.mp3" preload="auto"></audio>
+<audio id="crash" src="crash.mp3" preload="auto"></audio>
+</div>
+<main id="stage" data-view="menu">
+<canvas id="world" width="1672" height="941" aria-hidden="true"></canvas>
+<canvas id="console" width="866" height="370" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<section id="menu">
+ <div class="brand"><i></i><span>SAFE SPACE</span><i></i></div>
+ <h1 aria-label="Ночной рыцарь"><canvas id="title" width="356" height="184" aria-hidden="true"></canvas></h1>
+ <p class="sub">18 остановок до Министерства магии</p>
+ <button class="red" id="start" disabled><b data-pic="ticket"></b><span id="startLabel">Загрузка…</span></button>
+ <button class="plain" id="help"><b data-pic="book"></b>Как играть</button>
+ <div id="record" hidden></div>
+</section>
+<section id="board" hidden>
+ <div class="stop"><div class="label" id="counter"></div><div id="name"></div></div>
+ <div id="manifest"><div class="meter"><b data-pic="crew"></b><span>В салоне</span><strong id="score">00</strong></div>
+ <div id="boarding"></div></div>
+ <div class="id" id="identity"><b data-pic="pass"></b><div><div id="who"></div><div id="work"></div></div></div>
+ <div id="wheel">
+ <button id="close" aria-label="Нажать рычаг и закрыть дверь"><canvas id="handle" width="92" height="144"></canvas><span id="doorLabel">Дверь</span></button>
+ <span id="instruction">Нажми на красный рычаг</span>
+ </div>
+ <div id="transit" hidden><div class="label" id="summary"></div><div id="towards"></div><div class="small" id="nextStop"></div></div>
+</section>
+<section id="veil" hidden>
+ <article id="guide" class="plate" hidden>
+  <div class="label">Ночной рыцарь</div><h2>Памятка водителю</h2>
+  <div class="rule"></div>
+  <p>Довези до Министерства <em>43 пассажира</em>. Смотри в левую дверь. Когда человек войдёт, счётчик вырастет.</p>
+  <p>Следи, кто бежит за ним. Иногда к автобусу идёт всего один человек. Если он уже в салоне, перед тобой двойник. Присмотрись к его лицу.</p>
+  <p>На каждой остановке закрой дверь <em>красным рычагом или пробелом</em>. Створкам нужно 0,32 секунды. Поторопишься — оставишь людей на улице. Впустишь тварь — рейс окончен.</p>
+  <p class="small">В игре есть резкие звуки и скримеры.</p>
+  <button class="red" id="understood">Понятно</button>
+ </article>
+ <article id="rest" class="plate" hidden>
+  <div class="label" id="pauseStop"></div><h2>Пауза</h2>
+  <p id="pauseLine"></p>
+  <button class="red" id="resume">Продолжить</button>
+  <button class="plain" id="pauseHelp">Как играть</button>
+  <button class="plain" id="abort">Завершить рейс</button>
+ </article>
+ <article id="ask" class="plate" hidden>
+  <h2>Прервать рейс?</h2>
+  <p>В следующий раз придётся начать с первой остановки.</p>
+  <button class="red" id="cancel">Продолжить рейс</button>
+  <button class="plain" id="quit">Выйти в меню</button>
+ </article>
+ <article id="results" class="plate" hidden>
+  <div class="label" id="report"></div>
+  <h2 id="ending"></h2>
+  <p id="reason"></p>
+  <div class="rule"></div>
+  <div id="resultCount"></div>
+  <div class="small" id="details"></div>
+  <div class="rule"></div>
+  <button class="red" id="retry">Новый рейс</button>
+  <div class="pair"><button class="plain" id="showLog">Журнал рейса</button><button class="plain" id="home">В меню</button></div>
+ </article>
+ <article id="log" class="plate" hidden>
+  <h2>Журнал рейса</h2>
+  <div id="rows" tabindex="0"></div>
+  <button class="plain" id="back">К итогам</button>
+ </article>
+</section>
+<nav aria-label="Настройки игры">
+ <button id="pause" aria-label="Пауза" title="Пауза (Esc)" hidden><b data-pic="pause"></b></button>
+ <button id="sound" aria-label="Выключить звук" title="Звук (M)"><b data-pic="speaker"></b></button>
+ <button id="full" aria-label="На весь экран" title="На весь экран (F)"><b data-pic="full"></b></button>
+</nav>
+</main>
+<script src="route-actors.js"></script>
+<script src="portraits.js"></script>
+<script src="route-fx.js"></script>
+<script src="route.js"></script>
+<script src="art.js"></script>
+<script src="eye-drape.js"></script>
+<script src="tentacles.js"></script>
+<script src="vampire.js"></script>
+<script src="nightmares.js"></script>
+<script src="scene.js"></script>
+<script src="drive.js"></script>
+</body></html>
